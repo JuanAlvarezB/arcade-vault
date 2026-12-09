@@ -8,7 +8,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Arcade Vault es una plataforma para jugar juegos arcade online y competir por la mayor puntuación. La UI está en español.
 
-El desarrollo sigue **Spec Driven Design** con los comandos `/spec` y `/spec-impl`, según las prácticas de https://github.com/Klerith/fernando-skills (instaladas con `npx skills@latest add Klerith/fernando-skills`).
+El desarrollo sigue **Spec Driven Design** con los comandos `/spec` y `/spec-impl`, según las prácticas de https://github.com/Klerith/fernando-skills. Las skills están instaladas en `.claude/skills/` (versión fijada en `skills-lock.json`; restaurar con `npx skills@latest install`).
+
+- `/spec` crea `specs/NN-slug.md` en estado `Draft` (sin escribir código). Solo el humano lo cambia a `Approved`.
+- `/spec-impl NN-slug` exige estado `Approved`, crea la rama `spec-NN-slug` e implementa paso a paso con pausas para revisar el diff.
+- `specs/.spec-config.yml` controla `AutoCreateBranch` (default `true`) y `AutoCommitSteps` (default `false`; si es `true`, cada paso se commitea como `spec-NN-step-MM`).
 
 ## Comandos
 
