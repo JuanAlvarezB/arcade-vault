@@ -1,6 +1,6 @@
 # SPEC 01 — MVP visual: portar las pantallas del prototipo a Next
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** —
 > **Date:** 2026-12-10
 > **Objective:** Portar a rutas reales del App Router todas las pantallas de `references/templates/` (nav, biblioteca, detalle, reproductor, acceso y salón de la fama) con su interacción de UI local, sin persistencia ni autenticación.

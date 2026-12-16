@@ -208,6 +208,9 @@
     .av-nav { padding: 12px 16px; }
     .av-nav .links { display: none; }
     .av-nav .coin-counter { display: none; }
+    /* Desviación del prototipo: a 375 px el botón de sesión empujaba la hamburguesa
+       fuera de pantalla. En móvil, "Iniciar Sesión" vive en el panel lateral. */
+    .av-nav .auth-btn { display: none; }
     .av-nav .hamburger { display: inline-flex; }
   }
 
@@ -967,6 +970,16 @@
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .slide-in { animation: slideIn 260ms ease-out; }
   @keyframes slideIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+
+  /* 404 (app/not-found.tsx): cuenta atrás "¿CONTINUAR?" 9 → 0, un dígito por segundo.
+     Sin equivalente en el prototipo; única regla CSS nueva de la 404. */
+  .countdown { display: inline-block; height: 1em; line-height: 1; overflow: hidden; }
+  .countdown-strip { display: flex; flex-direction: column; animation: countdown 9s steps(9, end) forwards; }
+  .countdown-strip > span { height: 1em; }
+  @keyframes countdown { to { transform: translateY(-9em); } }
+  @media (prefers-reduced-motion: reduce) {
+    .countdown-strip { animation: none; transform: translateY(-9em); }
+  }
 
   /* tweaks */
   .tw-section { margin-bottom: 14px; }
